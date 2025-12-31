@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise</title>
+
+<style>
+/* ---------- RESET ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background: #000;
+  font-family: "Georgia", serif;
+  overflow: hidden;
+  color: #f5e6c8;
+}
+
+/* ---------- PAGES ---------- */
+.page {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- PARTICLES ---------- */
+.particles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: gold;
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: float 15s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(110vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* ---------- PAGE 1 ---------- */
+#page1 {
+  background: radial-gradient(circle at top, #1b1b1b, #000);
+  flex-direction: column;
+  gap: 30px;
+}
+
+#page1 h1 {
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  animation: fadeIn 2s ease forwards;
+}
+
+#startBtn {
+  padding: 14px 45px;
+  border-radius: 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid gold;
+  color: gold;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.4s;
+}
+
+#startBtn:hover {
+  box-shadow: 0 0 25px gold;
+  transform: scale(1.05);
+}
+
+/* ---------- PAGE 2 ---------- */
+#page2 {
+  background: radial-gradient(circle at center, #1a1a1a, #000);
+  flex-direction: column;
+  gap: 25px;
+}
+
+#cake {
+  width: 220px;
+  height: 150px;
+  background: linear-gradient(#5a2d1c, #2b1209);
+  border-radius: 0 0 20px 20px;
+  position: relative;
+  transform: translateY(200px);
+  animation: cakeUp 1.3s ease forwards;
+}
+
+#cake::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: #f7e3b5;
+  border-radius: 20px 20px 0 0;
+}
+
+.candle {
+  position: absolute;
+  top: -55px;
+  width: 8px;
+  height: 30px;
+  background: gold;
+}
+
+.flame {
+  position: absolute;
+  top: -12px;
+  left: -1px;
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  opacity: 0;
+  box-shadow: 0 0 10px orange;
+}
+
+#hint {
+  font-size: 1.1rem;
+  opacity: 0.85;
+}
+
+/* ---------- PAGE 3 ---------- */
+#page3 {
+  background: radial-gradient(circle at top, #1b1b1b, #000);
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+}
+
+#page3 h1 {
+  font-size: clamp(2.2rem, 4vw, 3.8rem);
+}
+
+#photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 3px solid gold;
+  background: url("rishabhxsaransh.jpg") center/cover;
+  box-shadow: 0 0 30px rgba(255,215,0,0.6);
+}
+
+#quote {
+  font-family: "Courier New", monospace;
+  line-height: 1.6;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cakeUp {
+  to { transform: translateY(0); }
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 5px gold; }
+  to { text-shadow: 0 0 20px gold; }
+}
+
+/* ---------- MOBILE ---------- */
+@media (max-width: 768px) {
+  .particle { width: 2px; height: 2px; }
+  #cake { width: 180px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="particles" id="particles"></div>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h1>Guess whose birthday is???</h1>
+  <button id="startBtn">Tap to Continue</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+  <div id="cake">
+    <div class="candle" style="left:50px"><div class="flame"></div></div>
+    <div class="candle" style="left:105px"><div class="flame"></div></div>
+    <div class="candle" style="left:160px"><div class="flame"></div></div>
+  </div>
+  <div id="hint">Tap to light the candles</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+  <h1>Happiest Birthday Saransh</h1>
+  <div id="photo"></div>
+  <div id="quote">
+    Chakku pr lga khoon mitana toh pdega<br>
+    bhai ka birthday h manana toh pdega
+  </div>
+</div>
+
+<script>
+/* ---------- PARTICLES ---------- */
+const box = document.getElementById("particles");
+for (let i = 0; i < 70; i++) {
+  const p = document.createElement("div");
+  p.className = "particle";
+  p.style.left = Math.random() * 100 + "%";
+  p.style.animationDuration = 10 + Math.random() * 10 + "s";
+  box.appendChild(p);
+}
+
+/* ---------- FLOW CONTROL ---------- */
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const page3 = document.getElementById("page3");
+const startBtn = document.getElementById("startBtn");
+const flames = document.querySelectorAll(".flame");
+const hint = document.getElementById("hint");
+
+let step = 0;
+
+startBtn.onclick = () => {
+  page1.classList.add("hidden");
+  setTimeout(() => page2.classList.remove("hidden"), 600);
+};
+
+page2.addEventListener("click", () => {
+  if (step === 0) {
+    flames.forEach(f => f.style.opacity = "1");
+    hint.innerText = "Tap to blow the candles";
+    step++;
+  } else if (step === 1) {
+    flames.forEach(f => f.style.opacity = "0");
+    hint.innerText = "Tap to cut the cake";
+    step++;
+  } else if (step === 2) {
+    page2.classList.add("hidden");
+    setTimeout(() => page3.classList.remove("hidden"), 700);
+    step++;
+  }
+});
+</script>
+
+</body>
+</html>
